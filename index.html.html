@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yearbound — Write 3 Lines Today. Meet Your Past Self Tomorrow.</title>
+<meta name="description" content="Yearbound is a daily journaling app. Write 3 lines today — in 7 days, your past self starts talking back.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-black: #1A1714;
+    --warm-gray: #6B635A;
+    --soft-brown: #A89B8C;
+    --accent: #C4956A;
+    --accent-light: #E8D5C0;
+    --card-bg: #FFFFFF;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'DM Sans', -apple-system, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--warm-black);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250, 247, 242, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(168, 155, 140, 0.15);
+    transition: all 0.4s ease;
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--warm-black);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.9rem;
+    color: var(--warm-gray);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.3s;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-links a:hover { color: var(--warm-black); }
+
+  .nav-cta {
+    background: var(--warm-black) !important;
+    color: var(--cream) !important;
+    padding: 10px 24px;
+    border-radius: 100px;
+    font-weight: 500 !important;
+    transition: transform 0.3s, opacity 0.3s !important;
+  }
+
+  .nav-cta:hover { transform: scale(1.03); opacity: 0.9; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(196, 149, 106, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    max-width: 800px;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--warm-gray);
+    max-width: 520px;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--warm-black);
+    color: var(--cream);
+    padding: 16px 36px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(26, 23, 20, 0.15);
+  }
+
+  .hero-cta svg { width: 20px; height: 20px; }
+
+  .hero-note {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: var(--soft-brown);
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+  }
+
+  /* ===== HOW IT WORKS ===== */
+  .how-section {
+    padding: 120px 24px;
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 0.8rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 64px;
+    line-height: 1.2;
+  }
+
+  .timeline {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 39px;
+    top: 20px;
+    bottom: 20px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent-light), var(--accent), var(--accent-light));
+  }
+
+  .tl-item {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    text-align: left;
+    padding: 28px 0;
+  }
+
+  .tl-dot {
+    width: 80px;
+    min-width: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tl-circle {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 4px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--accent);
+    position: relative;
+    z-index: 2;
+  }
+
+  .tl-day {
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-top: 8px;
+    white-space: nowrap;
+  }
+
+  .tl-content h3 {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .tl-content p {
+    color: var(--warm-gray);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ===== FEATURES ===== */
+  .features-section {
+    padding: 100px 24px 120px;
+    background: var(--warm-black);
+    color: var(--cream);
+  }
+
+  .features-section .section-label { color: var(--accent-light); }
+  .features-section .section-title { color: var(--cream); }
+
+  .features-grid {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+  }
+
+  .feature-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 36px 32px;
+    transition: transform 0.3s, background 0.3s;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,0.08);
+  }
+
+  .feature-icon {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .feature-card h3 {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+    color: var(--cream);
+  }
+
+  .feature-card p {
+    color: var(--soft-brown);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ===== EMOTIONAL SECTION ===== */
+  .emotion-section {
+    padding: 140px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .emotion-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(196, 149, 106, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .emotion-quote {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+    line-height: 1.4;
+    max-width: 680px;
+    margin: 0 auto 24px;
+    letter-spacing: -0.02em;
+    color: var(--warm-black);
+  }
+
+  .emotion-quote em { color: var(--accent); font-style: italic; }
+
+  .emotion-sub {
+    color: var(--warm-gray);
+    font-size: 1rem;
+    font-weight: 300;
+    max-width: 440px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ===== PRIVACY ===== */
+  .privacy-section {
+    padding: 100px 24px;
+    text-align: center;
+    background: #F5F1EB;
+  }
+
+  .privacy-grid {
+    max-width: 720px;
+    margin: 48px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .privacy-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 32px 28px;
+    text-align: left;
+    border: 1px solid rgba(168, 155, 140, 0.12);
+  }
+
+  .privacy-card .icon {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+  }
+
+  .privacy-card h3 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+
+  .privacy-card p {
+    color: var(--warm-gray);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    padding: 140px 24px;
+    text-align: center;
+  }
+
+  .cta-section h2 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    line-height: 1.15;
+  }
+
+  .cta-section h2 em { color: var(--accent); font-style: italic; }
+
+  .cta-section p {
+    color: var(--warm-gray);
+    font-size: 1.05rem;
+    font-weight: 300;
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--warm-black);
+    color: var(--cream);
+    padding: 18px 40px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: 500;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(26, 23, 20, 0.15);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    padding: 60px 40px;
+    border-top: 1px solid rgba(168, 155, 140, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--warm-black);
+  }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--soft-brown);
+    font-weight: 300;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 0.85rem;
+    color: var(--warm-gray);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--warm-black); }
+
+  .footer-contact {
+    font-size: 0.85rem;
+    color: var(--warm-gray);
+  }
+
+  .footer-contact a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .timeline::before { left: 29px; }
+    .tl-dot { width: 60px; min-width: 60px; }
+    .tl-item { gap: 20px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .privacy-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Yearbound</a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#privacy">Privacy</a></li>
+    <li><a href="#download" class="nav-cta">Download</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">A daily journaling app</p>
+  <h1>Write 3 lines today.<br><em>Meet your past self</em> tomorrow.</h1>
+  <p class="hero-sub">Every day, write just 3 lines. In 7 days, your past self starts talking back. The longer you write, the deeper the conversation becomes.</p>
+  <a href="#download" class="hero-cta">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+    Coming Soon on iOS
+  </a>
+  <p class="hero-note">Free to start · No account required to begin writing</p>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <p class="section-label reveal">How It Works</p>
+  <h2 class="section-title reveal">Your past self, <em style="font-family:var(--serif);color:var(--accent);font-style:italic">returning</em> to you.</h2>
+
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-dot">
+        <div class="tl-circle"></div>
+        <span class="tl-day">Day 1</span>
+      </div>
+      <div class="tl-content">
+        <h3>Write 3 lines</h3>
+        <p>That's it. No prompts required, no pressure. Just three honest lines about your day, your feelings, your thoughts.</p>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot">
+        <div class="tl-circle"></div>
+        <span class="tl-day">Day 7</span>
+      </div>
+      <div class="tl-content">
+        <h3>Your first Past Card arrives</h3>
+        <p>"I wrote this just a week ago?" — You'll be surprised how quickly you forget. Your past self has something to tell you.</p>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot">
+        <div class="tl-circle"></div>
+        <span class="tl-day">Day 30</span>
+      </div>
+      <div class="tl-content">
+        <h3>Two past selves, visiting daily</h3>
+        <p>Now you see who you were a week ago and a month ago. Patterns emerge. Growth becomes visible. The conversation deepens.</p>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-dot">
+        <div class="tl-circle"></div>
+        <span class="tl-day">Day 365</span>
+      </div>
+      <div class="tl-content">
+        <h3>Five past selves, every single day</h3>
+        <p>A week, a month, three months, six months, a year. Five versions of you, returning to remind you how far you've come.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMOTIONAL -->
+<section class="emotion-section">
+  <p class="emotion-quote reveal">
+    If you don't write it down,<br>
+    today <em>disappears</em> by tomorrow.
+  </p>
+  <p class="emotion-sub reveal">
+    Yearbound catches the days that slip through your fingers — and gives them back to you, one past card at a time.
+  </p>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <p class="section-label reveal">Features</p>
+  <h2 class="section-title reveal">Simple by design.<br>Deep over time.</h2>
+
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <span class="feature-icon">🕰️</span>
+      <h3>Past Cards</h3>
+      <p>Your past entries return to you automatically — from 7 days ago, 30 days, 90 days, and beyond. Every day is a reunion with who you were.</p>
+    </div>
+
+    <div class="feature-card reveal">
+      <span class="feature-icon">📚</span>
+      <h3>Volumes</h3>
+      <p>Separate journals for different parts of your life. A volume for gratitude, one for love, another for growth. Your life, organized by meaning.</p>
+    </div>
+
+    <div class="feature-card reveal">
+      <span class="feature-icon">👁️</span>
+      <h3>Witness</h3>
+      <p>Invite someone to silently watch over your journal. They can only read — a quiet presence beside your words. A new kind of trust.</p>
+    </div>
+
+    <div class="feature-card reveal">
+      <span class="feature-icon">✍️</span>
+      <h3>Co-writer</h3>
+      <p>Write in the same volume with someone you love. Couples, families, friends — same day, different perspectives, one shared space.</p>
+    </div>
+
+    <div class="feature-card reveal">
+      <span class="feature-icon">💊</span>
+      <h3>Time Capsule</h3>
+      <p>Write a letter to your future self. Seal it. Choose a date. When it opens, you'll meet who you used to be.</p>
+    </div>
+
+    <div class="feature-card reveal">
+      <span class="feature-icon">💬</span>
+      <h3>Reflection</h3>
+      <p>When a Past Card appears, Yearbound asks you a gentle question. Not from AI reading your diary — just the right question at the right time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<section class="privacy-section" id="privacy">
+  <p class="section-label reveal">Privacy First</p>
+  <h2 class="section-title reveal">Your journal is yours. <em style="font-family:var(--serif);font-style:italic;color:var(--accent)">Only</em> yours.</h2>
+
+  <div class="privacy-grid">
+    <div class="privacy-card reveal">
+      <div class="icon">🔒</div>
+      <h3>We never read your entries</h3>
+      <p>Reflection questions are template-based, matched by volume type and time — not by reading your words.</p>
+    </div>
+    <div class="privacy-card reveal">
+      <div class="icon">👤</div>
+      <h3>Private by default</h3>
+      <p>No public profiles, no feeds, no followers. Your handle exists only for inviting people you choose.</p>
+    </div>
+    <div class="privacy-card reveal">
+      <div class="icon">🚫</div>
+      <h3>No social pressure</h3>
+      <p>Yearbound is not social media. There are no likes, no comments from strangers, no algorithms deciding what you see.</p>
+    </div>
+    <div class="privacy-card reveal">
+      <div class="icon">🛡️</div>
+      <h3>You control sharing</h3>
+      <p>Witness and Co-writer access requires your explicit invitation. You can revoke access at any time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="download">
+  <h2 class="reveal">3 lines. <em>That's all it takes.</em></h2>
+  <p class="reveal">Start today. Your future self is already waiting.</p>
+  <a href="#" class="cta-button reveal">
+    <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+    Coming Soon on the App Store
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-logo">Yearbound</div>
+    <div class="footer-copy">© 2026 Yearbound. All rights reserved.</div>
+  </div>
+  <ul class="footer-links">
+    <li><a href="/privacy">Privacy Policy</a></li>
+    <li><a href="/terms">Terms of Service</a></li>
+  </ul>
+  <div class="footer-contact">
+    Contact: <a href="mailto:hello@yearbound.app">hello@yearbound.app</a>
+  </div>
+</footer>
+
+<!-- SCROLL REVEAL -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
